@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.20)
+
+project(una VERSION 0.1.0)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15")
+
+file(GLOB SOURCES CONFIGURE_DEPENDS src/*.cpp src/test/*.cpp)
+
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    message(STATUS "Build type: Debug → debug.cpp を使用")
+    add_executable(una debug.cpp ${SOURCES})
+elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
+    message(STATUS "Build type: Release → main.cpp を使用")
+    add_executable(una main.cpp ${SOURCES})
+else()
+    message(STATUS "Build type: ${CMAKE_BUILD_TYPE} → デフォルト(main.cpp)を使用")
+    add_executable(una main.cpp ${SOURCES})
+endif()
